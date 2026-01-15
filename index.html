@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Lambe Prima Sensi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color:#fff;
+}
+.center{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+h1{
+    color:#ff8c1a;
+    font-size:48px;
+    margin-bottom:20px;
+}
+button{
+    background:#ff8c1a;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+}
+.hidden{display:none;}
+.card{
+    background:#141414;
+    margin:12px;
+    padding:18px;
+    border-radius:14px;
+}
+.option{
+    background:#1e1e1e;
+    padding:14px;
+    margin:10px 0;
+    border-radius:12px;
+    cursor:pointer;
+}
+.option:hover{
+    background:#ff8c1a;
+    color:#000;
+}
+.result{
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="home" class="center">
+    <h1>Lambe Prima Sensi</h1>
+    <button onclick="enter()">Entrar</button>
+</div>
+
+<div id="app" class="hidden">
+    <div class="card">
+        <h2>Sensi dos Famosos</h2>
+        <div class="option" onclick="generate()">Fantasma</div>
+        <div class="option" onclick="generate()">Nobru</div>
+        <div class="option" onclick="generate()">Two9</div>
+    </div>
+
+    <div class="card">
+        <h2>Gerar Sensi Aleatória</h2>
+        <div class="option" onclick="generate()">Gerar</div>
+    </div>
+
+    <div class="card result" id="result"></div>
+</div>
+
+<script>
+function enter(){
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+}
+
+function generate(){
+    document.getElementById('result').innerHTML = `
+    <h3>Sensi Gerada</h3>
+    Geral: ${150 + Math.floor(Math.random()*50)}<br>
+    Red Dot: ${150 + Math.floor(Math.random()*50)}<br>
+    Mira 2x: ${150 + Math.floor(Math.random()*50)}<br>
+    Mira 4x: ${150 + Math.floor(Math.random()*50)}<br>
+    AWM: ${150 + Math.floor(Math.random()*50)}<br>
+    `;
+}
+</script>
+
+</body>
+</html>
